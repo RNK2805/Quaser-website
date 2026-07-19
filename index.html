@@ -199,6 +199,39 @@
   .panel li::before{content:"—"; color:var(--amber); font-weight:700;}
   .panel li b{display:block; font-weight:600; margin-bottom:3px;}
   .panel li span{color:var(--steel); font-weight:300;}
+  .panel li span, .panel li b, .cap-card p, .why-item p, .contact-info p, .hero-sub, .client-plate .name{
+    overflow-wrap:break-word; word-break:normal; hyphens:none;
+  }
+  .panel li{min-width:0;}
+  .panel li > *{min-width:0;}
+
+  /* ===== Portfolio / Past Work ===== */
+  .portfolio-sec{background:var(--paper);}
+  .portfolio-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--steel-light); border:1px solid var(--steel-light);}
+  .portfolio-item{background:var(--white); position:relative; aspect-ratio:4/3; overflow:hidden;}
+  .portfolio-item img{width:100%; height:100%; object-fit:cover; display:block;}
+  .portfolio-caption{
+    position:absolute; left:0; right:0; bottom:0;
+    background:linear-gradient(180deg, transparent, rgba(27,31,35,0.88) 40%);
+    color:var(--white); padding:30px 14px 14px;
+  }
+  .portfolio-caption .pf-title{font-family:'Chakra Petch',sans-serif; font-size:15px; font-weight:600; margin-bottom:4px;}
+  .portfolio-caption .pf-desc{font-size:12.5px; color:var(--steel-light); font-weight:300; overflow-wrap:break-word;}
+  .portfolio-empty{color:var(--steel); font-size:14px; padding:20px 0;}
+  @media(max-width:900px){ .portfolio-grid{grid-template-columns:1fr 1fr;} }
+  @media(max-width:560px){ .portfolio-grid{grid-template-columns:1fr;} }
+
+  /* ===== News / PR ===== */
+  .news-sec{background:var(--paper-dim);}
+  .news-list{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--steel-light); border:1px solid var(--steel-light);}
+  .news-card{background:var(--white); padding:0; display:flex; flex-direction:column;}
+  .news-card img{width:100%; aspect-ratio:16/9; object-fit:cover;}
+  .news-card-body{padding:24px;}
+  .news-date{font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--blueprint); margin-bottom:10px; display:block;}
+  .news-card h3{font-size:17px; margin-bottom:10px; line-height:1.4;}
+  .news-card p{font-size:14px; color:var(--steel); font-weight:300; overflow-wrap:break-word;}
+  @media(max-width:900px){ .news-list{grid-template-columns:1fr 1fr;} }
+  @media(max-width:560px){ .news-list{grid-template-columns:1fr;} }
 
   /* ===== Social proof ===== */
   .proof{background:var(--paper-dim);}
@@ -323,6 +356,17 @@
   .lead-item b{display:block; font-size:13.5px; margin-bottom:4px;}
   .lead-item .lead-meta{color:var(--steel); font-size:11.5px; margin-bottom:6px;}
   .empty-note{color:var(--steel); font-size:13px;}
+  .pf-item{display:flex; gap:12px; border:1px solid var(--paper-dim); padding:10px; margin-bottom:10px; align-items:center;}
+  .pf-item img{width:56px; height:56px; object-fit:cover; flex-shrink:0;}
+  .pf-item .pf-cap{flex:1; font-size:12.5px; color:var(--ink); word-break:break-word;}
+  .pf-item .pf-del{background:none; border:1px solid var(--paper-dim); color:#B4402A; font-size:11px; padding:6px 10px; cursor:pointer; flex-shrink:0;}
+  .pf-add-form{border-top:1px solid var(--paper-dim); padding-top:16px; margin-top:16px;}
+  .nw-item{border:1px solid var(--paper-dim); padding:12px; margin-bottom:10px;}
+  .nw-item img{width:100%; max-height:110px; object-fit:cover; margin-bottom:8px;}
+  .nw-item .nw-title{font-weight:600; font-size:13.5px; margin-bottom:4px;}
+  .nw-item .nw-body{font-size:12.5px; color:var(--steel); margin-bottom:8px; word-break:break-word;}
+  .nw-item .nw-del{background:none; border:1px solid var(--paper-dim); color:#B4402A; font-size:11px; padding:6px 10px; cursor:pointer;}
+  .nw-add-form{border-top:1px solid var(--paper-dim); padding-top:16px; margin-top:16px;}
 </style>
 </head>
 <body>
@@ -334,6 +378,8 @@
       <a href="#capabilities">บริการ</a>
       <a href="#why">ทำไมต้องเรา</a>
       <a href="#hse">HSE / QC</a>
+      <a href="#portfolio">ผลงาน</a>
+      <a href="#news">ข่าวสาร</a>
       <a href="#contact">ติดต่อเรา</a>
     </nav>
     <div class="logo-slot" id="logo-right-slot"><span class="logo-fallback" style="font-size:13px;color:var(--steel-light);font-weight:400;">MECHANICAL ENGINEERING CO.</span></div>
@@ -365,7 +411,7 @@
 <section id="capabilities">
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow">บริการหลักของเรา</div>
+      <div class="eyebrow" id="cap-eyebrow">บริการหลักของเรา</div>
       <h2 id="cap-heading">งานวิศวกรรมครบวงจร ตั้งแต่แบบจนถึงหน้างานจริง</h2>
     </div>
     <div class="cap-grid" id="cap-grid">
@@ -380,8 +426,8 @@
 <section class="why-sec" id="why">
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow">ทำไมต้องเลือกเรา</div>
-      <h2>สามเหตุผลที่โรงงานระดับประเทศเลือกควอเซอร์</h2>
+      <div class="eyebrow" id="why-eyebrow">ทำไมต้องเลือกเรา</div>
+      <h2 id="why-heading">สามเหตุผลที่โรงงานระดับประเทศเลือกควอเซอร์</h2>
     </div>
     <div class="why-list">
       <div class="why-item"><div class="dimline">01</div><div><h3 id="why1-t">มาตรฐานความปลอดภัยระดับสากล</h3><p id="why1-d">ทุกงานออกแบบและติดตั้งภายใต้มาตรฐานความปลอดภัยที่โรงงานอุตสาหกรรมขนาดใหญ่ให้การยอมรับ</p></div></div>
@@ -394,28 +440,28 @@
 <section id="hse">
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow">มาตรฐานที่เราไม่ประนีประนอม</div>
-      <h2>ความปลอดภัยและคุณภาพ คือหัวใจของทุกโครงการ</h2>
+      <div class="eyebrow" id="hse-eyebrow">มาตรฐานที่เราไม่ประนีประนอม</div>
+      <h2 id="hse-heading">ความปลอดภัยและคุณภาพ คือหัวใจของทุกโครงการ</h2>
     </div>
     <div class="twocol">
       <div class="panel">
-        <div class="eyebrow">HSE POLICY</div>
-        <h2>นโยบายความปลอดภัย อาชีวอนามัย และสิ่งแวดล้อม</h2>
+        <div class="eyebrow" id="hse-p-eyebrow">HSE POLICY</div>
+        <h2 id="hse-p-heading">นโยบายความปลอดภัย อาชีวอนามัย และสิ่งแวดล้อม</h2>
         <ul>
-          <li><b>Hazard Assessment ก่อนเริ่มงาน</b><span>ประเมินความเสี่ยงหน้างานทุกครั้งก่อนปฏิบัติงาน เพื่อวางมาตรการป้องกันล่วงหน้า</span></li>
-          <li><b>PPE ครบชุดทุกครั้ง</b><span>พนักงานสวมใส่อุปกรณ์ป้องกันภัยส่วนบุคคลตามลักษณะงาน อาทิ หมวก แว่นตา ถุงมือ รองเท้าเซฟตี้</span></li>
-          <li><b>ปฏิบัติตามกฎของพื้นที่หน้างาน</b><span>ยึดข้อกำหนดความปลอดภัยของโรงงานผู้ว่าจ้างอย่างเคร่งครัด รวมถึงระบบ Work Permit</span></li>
-          <li><b>กำกับดูแลหน้างานต่อเนื่อง</b><span>มีผู้ควบคุมงานดูแลความปลอดภัยตลอดระยะเวลาปฏิบัติงาน</span></li>
+          <li><b id="hse1-t">Hazard Assessment ก่อนเริ่มงาน</b><span id="hse1-d">ประเมินความเสี่ยงหน้างานทุกครั้งก่อนปฏิบัติงาน เพื่อวางมาตรการป้องกันล่วงหน้า</span></li>
+          <li><b id="hse2-t">PPE ครบชุดทุกครั้ง</b><span id="hse2-d">พนักงานสวมใส่อุปกรณ์ป้องกันภัยส่วนบุคคลตามลักษณะงาน อาทิ หมวก แว่นตา ถุงมือ รองเท้าเซฟตี้</span></li>
+          <li><b id="hse3-t">ปฏิบัติตามกฎของพื้นที่หน้างาน</b><span id="hse3-d">ยึดข้อกำหนดความปลอดภัยของโรงงานผู้ว่าจ้างอย่างเคร่งครัด รวมถึงระบบ Work Permit</span></li>
+          <li><b id="hse4-t">กำกับดูแลหน้างานต่อเนื่อง</b><span id="hse4-d">มีผู้ควบคุมงานดูแลความปลอดภัยตลอดระยะเวลาปฏิบัติงาน</span></li>
         </ul>
       </div>
       <div class="panel">
-        <div class="eyebrow">QUALITY CONTROL</div>
-        <h2>การควบคุมคุณภาพในทุกขั้นตอน</h2>
+        <div class="eyebrow" id="qc-p-eyebrow">QUALITY CONTROL</div>
+        <h2 id="qc-p-heading">การควบคุมคุณภาพในทุกขั้นตอน</h2>
         <ul>
-          <li><b>ตรวจสอบวัสดุก่อนผลิต</b><span>คัดเลือกเหล็กและสแตนเลสให้ตรงสเปกก่อนเริ่มงานทุกครั้ง</span></li>
-          <li><b>ควบคุมความแม่นยำระหว่างผลิต</b><span>ตรวจวัดขนาดและความคลาดเคลื่อนตั้งแต่งานกลึงจนถึงงานประกอบโครงสร้าง</span></li>
-          <li><b>ตรวจสอบความแข็งแรงของโครงสร้าง</b><span>ทดสอบการรับน้ำหนักของโครงสร้างและแพลตฟอร์มก่อนส่งมอบทุกชิ้น</span></li>
-          <li><b>Final Inspection ก่อนส่งมอบ</b><span>ตรวจสอบภาพรวมอีกครั้งเพื่อยืนยันความพร้อมใช้งานอย่างปลอดภัย</span></li>
+          <li><b id="qc1-t">ตรวจสอบวัสดุก่อนผลิต</b><span id="qc1-d">คัดเลือกเหล็กและสแตนเลสให้ตรงสเปกก่อนเริ่มงานทุกครั้ง</span></li>
+          <li><b id="qc2-t">ควบคุมความแม่นยำระหว่างผลิต</b><span id="qc2-d">ตรวจวัดขนาดและความคลาดเคลื่อนตั้งแต่งานกลึงจนถึงงานประกอบโครงสร้าง</span></li>
+          <li><b id="qc3-t">ตรวจสอบความแข็งแรงของโครงสร้าง</b><span id="qc3-d">ทดสอบการรับน้ำหนักของโครงสร้างและแพลตฟอร์มก่อนส่งมอบทุกชิ้น</span></li>
+          <li><b id="qc4-t">Final Inspection ก่อนส่งมอบ</b><span id="qc4-d">ตรวจสอบภาพรวมอีกครั้งเพื่อยืนยันความพร้อมใช้งานอย่างปลอดภัย</span></li>
         </ul>
       </div>
     </div>
@@ -425,22 +471,44 @@
 <section class="proof">
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow">การันตีความไว้วางใจ</div>
-      <h2>ได้รับความไว้วางใจจากองค์กรชั้นนำระดับประเทศ ที่เลือกควอเซอร์เป็นพันธมิตรด้านงานวิศวกรรม</h2>
+      <div class="eyebrow" id="proof-eyebrow">การันตีความไว้วางใจ</div>
+      <h2 id="proof-heading">ได้รับความไว้วางใจจากองค์กรชั้นนำระดับประเทศ ที่เลือกควอเซอร์เป็นพันธมิตรด้านงานวิศวกรรม</h2>
     </div>
     <div class="clients">
-      <div class="client-plate"><span class="tag mono">CLIENT / 01</span><span class="name">ไทยน้ำทิพย์ จำกัด</span></div>
-      <div class="client-plate"><span class="tag mono">CLIENT / 02</span><span class="name">สแตนลี่ย์ อินเตอร์เนชั่นแนล จำกัด</span></div>
+      <div class="client-plate"><span class="tag mono">CLIENT / 01</span><span class="name" id="client1-name">ไทยน้ำทิพย์ จำกัด</span></div>
+      <div class="client-plate"><span class="tag mono">CLIENT / 02</span><span class="name" id="client2-name">สแตนลี่ย์ อินเตอร์เนชั่นแนล จำกัด</span></div>
     </div>
+  </div>
+</section>
+
+<section class="portfolio-sec" id="portfolio">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" id="portfolio-eyebrow">ผลงานที่ผ่านมา</div>
+      <h2 id="portfolio-heading">ตัวอย่างงานจริงจากหน้างานของเรา</h2>
+    </div>
+    <div id="portfolio-grid" class="portfolio-grid"></div>
+    <p id="portfolio-empty" class="portfolio-empty" style="display:none;">ยังไม่มีผลงานเพิ่มเข้ามา — เร็วๆ นี้</p>
+  </div>
+</section>
+
+<section class="news-sec" id="news">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" id="news-eyebrow">ข่าวสาร</div>
+      <h2 id="news-heading">ข่าวประชาสัมพันธ์</h2>
+    </div>
+    <div id="news-list" class="news-list"></div>
+    <p id="news-empty" class="portfolio-empty" style="display:none;">ยังไม่มีข่าวประชาสัมพันธ์ในขณะนี้</p>
   </div>
 </section>
 
 <section class="contact-sec" id="contact">
   <div class="wrap contact-grid">
     <div class="contact-info">
-      <div class="eyebrow">ติดต่อเรา</div>
-      <h2>ส่งแบบโครงการ หรือนัดหมายสำรวจหน้างานฟรี</h2>
-      <p>ทีมวิศวกรของเราพร้อมประเมินราคาและให้คำปรึกษางานวิศวกรรมเครื่องกลและโครงสร้างอุตสาหกรรมทุกรูปแบบ</p>
+      <div class="eyebrow" id="contact-eyebrow">ติดต่อเรา</div>
+      <h2 id="contact-heading">ส่งแบบโครงการ หรือนัดหมายสำรวจหน้างานฟรี</h2>
+      <p id="contact-desc">ทีมวิศวกรของเราพร้อมประเมินราคาและให้คำปรึกษางานวิศวกรรมเครื่องกลและโครงสร้างอุตสาหกรรมทุกรูปแบบ</p>
       <div class="info-line"><div class="k">ที่อยู่</div><div class="v" id="c-address">25/5 หมู่ที่ 2 ตำบลบางหลวง อำเภอเมืองปทุมธานี จังหวัดปทุมธานี 12000</div></div>
       <div class="info-line"><div class="k">เลขนิติบุคคล</div><div class="v" id="c-taxid">0135551008770</div></div>
       <div class="info-line"><div class="k">โทรศัพท์</div><a class="v" id="c-phone" href="tel:">— ระบุเบอร์โทรในหลังบ้าน —</a></div>
@@ -526,6 +594,8 @@
   <div class="admin-tabs">
     <div class="admin-tab active" data-tab="content">เนื้อหา</div>
     <div class="admin-tab" data-tab="images">รูปภาพ</div>
+    <div class="admin-tab" data-tab="portfolio">ผลงาน</div>
+    <div class="admin-tab" data-tab="news">ข่าว</div>
     <div class="admin-tab" data-tab="contact">ติดต่อ</div>
     <div class="admin-tab" data-tab="leads">ข้อความ</div>
   </div>
@@ -538,6 +608,7 @@
       <div class="a-field"><label>Sub-headline</label><textarea id="in-hero-sub"></textarea></div>
 
       <div class="a-sub">บริการหลัก (Capabilities)</div>
+      <div class="a-field"><label>Eyebrow</label><input id="in-cap-eyebrow"></div>
       <div class="a-field"><label>หัวข้อ Section</label><input id="in-cap-heading"></div>
       <div class="a-field"><label>บริการ 1 — ชื่อ</label><input id="in-cap1-t"></div>
       <div class="a-field"><label>บริการ 1 — คำอธิบาย</label><textarea id="in-cap1-d"></textarea></div>
@@ -549,12 +620,61 @@
       <div class="a-field"><label>บริการ 4 — คำอธิบาย</label><textarea id="in-cap4-d"></textarea></div>
 
       <div class="a-sub">ทำไมต้องเลือกเรา</div>
+      <div class="a-field"><label>Eyebrow</label><input id="in-why-eyebrow"></div>
+      <div class="a-field"><label>หัวข้อ Section</label><input id="in-why-heading"></div>
       <div class="a-field"><label>ข้อ 1 — หัวข้อ</label><input id="in-why1-t"></div>
       <div class="a-field"><label>ข้อ 1 — คำอธิบาย</label><textarea id="in-why1-d"></textarea></div>
       <div class="a-field"><label>ข้อ 2 — หัวข้อ</label><input id="in-why2-t"></div>
       <div class="a-field"><label>ข้อ 2 — คำอธิบาย</label><textarea id="in-why2-d"></textarea></div>
       <div class="a-field"><label>ข้อ 3 — หัวข้อ</label><input id="in-why3-t"></div>
       <div class="a-field"><label>ข้อ 3 — คำอธิบาย</label><textarea id="in-why3-d"></textarea></div>
+
+      <div class="a-sub">HSE / QC — หัวข้อรวม</div>
+      <div class="a-field"><label>Eyebrow</label><input id="in-hse-eyebrow"></div>
+      <div class="a-field"><label>หัวข้อ Section</label><input id="in-hse-heading"></div>
+
+      <div class="a-sub">นโยบายความปลอดภัย (HSE Policy)</div>
+      <div class="a-field"><label>Eyebrow กล่อง</label><input id="in-hse-p-eyebrow"></div>
+      <div class="a-field"><label>หัวข้อกล่อง</label><input id="in-hse-p-heading"></div>
+      <div class="a-field"><label>ข้อ 1 — หัวข้อ</label><input id="in-hse1-t"></div>
+      <div class="a-field"><label>ข้อ 1 — คำอธิบาย</label><textarea id="in-hse1-d"></textarea></div>
+      <div class="a-field"><label>ข้อ 2 — หัวข้อ</label><input id="in-hse2-t"></div>
+      <div class="a-field"><label>ข้อ 2 — คำอธิบาย</label><textarea id="in-hse2-d"></textarea></div>
+      <div class="a-field"><label>ข้อ 3 — หัวข้อ</label><input id="in-hse3-t"></div>
+      <div class="a-field"><label>ข้อ 3 — คำอธิบาย</label><textarea id="in-hse3-d"></textarea></div>
+      <div class="a-field"><label>ข้อ 4 — หัวข้อ</label><input id="in-hse4-t"></div>
+      <div class="a-field"><label>ข้อ 4 — คำอธิบาย</label><textarea id="in-hse4-d"></textarea></div>
+
+      <div class="a-sub">การควบคุมคุณภาพ (Quality Control)</div>
+      <div class="a-field"><label>Eyebrow กล่อง</label><input id="in-qc-p-eyebrow"></div>
+      <div class="a-field"><label>หัวข้อกล่อง</label><input id="in-qc-p-heading"></div>
+      <div class="a-field"><label>ข้อ 1 — หัวข้อ</label><input id="in-qc1-t"></div>
+      <div class="a-field"><label>ข้อ 1 — คำอธิบาย</label><textarea id="in-qc1-d"></textarea></div>
+      <div class="a-field"><label>ข้อ 2 — หัวข้อ</label><input id="in-qc2-t"></div>
+      <div class="a-field"><label>ข้อ 2 — คำอธิบาย</label><textarea id="in-qc2-d"></textarea></div>
+      <div class="a-field"><label>ข้อ 3 — หัวข้อ</label><input id="in-qc3-t"></div>
+      <div class="a-field"><label>ข้อ 3 — คำอธิบาย</label><textarea id="in-qc3-d"></textarea></div>
+      <div class="a-field"><label>ข้อ 4 — หัวข้อ</label><input id="in-qc4-t"></div>
+      <div class="a-field"><label>ข้อ 4 — คำอธิบาย</label><textarea id="in-qc4-d"></textarea></div>
+
+      <div class="a-sub">การันตีความไว้วางใจ</div>
+      <div class="a-field"><label>Eyebrow</label><input id="in-proof-eyebrow"></div>
+      <div class="a-field"><label>หัวข้อ Section</label><textarea id="in-proof-heading"></textarea></div>
+      <div class="a-field"><label>ลูกค้า 1 — ชื่อ</label><input id="in-client1-name"></div>
+      <div class="a-field"><label>ลูกค้า 2 — ชื่อ</label><input id="in-client2-name"></div>
+
+      <div class="a-sub">ผลงานที่ผ่านมา — หัวข้อ Section</div>
+      <div class="a-field"><label>Eyebrow</label><input id="in-portfolio-eyebrow"></div>
+      <div class="a-field"><label>หัวข้อ Section</label><input id="in-portfolio-heading"></div>
+
+      <div class="a-sub">ข่าวประชาสัมพันธ์ — หัวข้อ Section</div>
+      <div class="a-field"><label>Eyebrow</label><input id="in-news-eyebrow"></div>
+      <div class="a-field"><label>หัวข้อ Section</label><input id="in-news-heading"></div>
+
+      <div class="a-sub">ติดต่อเรา — หัวข้อ Section</div>
+      <div class="a-field"><label>Eyebrow</label><input id="in-contact-eyebrow"></div>
+      <div class="a-field"><label>หัวข้อ Section</label><input id="in-contact-heading"></div>
+      <div class="a-field"><label>คำอธิบาย</label><textarea id="in-contact-desc"></textarea></div>
     </div>
 
     <div class="admin-section" id="tab-images">
@@ -569,6 +689,32 @@
       <div class="a-sub">โลโก้มุมบนขวา</div>
       <div class="img-upload" id="up-logo-right"><span>คลิกเพื่ออัปโหลดโลโก้ขวา</span></div>
       <input type="file" id="file-logo-right" accept="image/*" style="display:none">
+    </div>
+
+    <div class="admin-section" id="tab-portfolio">
+      <div class="a-sub">รายการผลงานปัจจุบัน</div>
+      <div id="pf-list"></div>
+      <div class="pf-add-form">
+        <div class="a-sub" style="border-top:none; margin-top:0; padding-top:0;">เพิ่มผลงานใหม่ (แนะนำ 3-4 ชิ้นขึ้นไป)</div>
+        <div class="img-upload" id="up-pf-new"><span>คลิกเพื่อเลือกรูปผลงาน</span></div>
+        <input type="file" id="file-pf-new" accept="image/*" style="display:none">
+        <div class="a-field"><label>ชื่อผลงาน</label><input id="in-pf-title" placeholder="เช่น งานติดตั้งเซฟตี้การ์ด โรงงาน A"></div>
+        <div class="a-field"><label>รายละเอียดผลงาน (ไม่บังคับ)</label><textarea id="in-pf-desc" placeholder="อธิบายขอบเขตงาน สถานที่ หรือรายละเอียดเพิ่มเติม"></textarea></div>
+        <button class="btn-sm primary" id="pf-add-btn" type="button">เพิ่มผลงานนี้</button>
+      </div>
+    </div>
+
+    <div class="admin-section" id="tab-news">
+      <div class="a-sub">ข่าวประชาสัมพันธ์ปัจจุบัน</div>
+      <div id="nw-list"></div>
+      <div class="nw-add-form">
+        <div class="a-sub" style="border-top:none; margin-top:0; padding-top:0;">เพิ่มข่าวใหม่</div>
+        <div class="img-upload" id="up-nw-new"><span>คลิกเพื่อเลือกรูปประกอบข่าว (ไม่บังคับ)</span></div>
+        <input type="file" id="file-nw-new" accept="image/*" style="display:none">
+        <div class="a-field"><label>หัวข้อข่าว</label><input id="in-nw-title" placeholder="เช่น QUASER ขยายกำลังผลิตปี 2026"></div>
+        <div class="a-field"><label>เนื้อหาข่าว</label><textarea id="in-nw-body" placeholder="รายละเอียดข่าวประชาสัมพันธ์"></textarea></div>
+        <button class="btn-sm primary" id="nw-add-btn" type="button">เพิ่มข่าวนี้</button>
+      </div>
     </div>
 
     <div class="admin-section" id="tab-contact">
@@ -600,6 +746,8 @@ const ADMIN_PASS = "quaser2026";
 const CONTENT_KEY = "site-content";
 const IMAGES_KEY = "site-images";
 const LEADS_KEY = "site-leads";
+const PORTFOLIO_KEY = "site-portfolio";
+const NEWS_KEY = "site-news";
 
 /* =========================================================================
    ตั้งค่าฐานข้อมูลกลาง (Firebase Firestore) — ทำครั้งเดียว แล้วทุกคนที่เข้าเว็บ
@@ -693,14 +841,42 @@ const contentFields = [
   ["hero-eyebrow","in-hero-eyebrow","text"],
   ["hero-headline","in-hero-headline","html"],
   ["hero-sub","in-hero-sub","text"],
+  ["cap-eyebrow","in-cap-eyebrow","text"],
   ["cap-heading","in-cap-heading","text"],
   ["cap1-t","in-cap1-t","text"],["cap1-d","in-cap1-d","text"],
   ["cap2-t","in-cap2-t","text"],["cap2-d","in-cap2-d","text"],
   ["cap3-t","in-cap3-t","text"],["cap3-d","in-cap3-d","text"],
   ["cap4-t","in-cap4-t","text"],["cap4-d","in-cap4-d","text"],
+  ["why-eyebrow","in-why-eyebrow","text"],
+  ["why-heading","in-why-heading","text"],
   ["why1-t","in-why1-t","text"],["why1-d","in-why1-d","text"],
   ["why2-t","in-why2-t","text"],["why2-d","in-why2-d","text"],
   ["why3-t","in-why3-t","text"],["why3-d","in-why3-d","text"],
+  ["hse-eyebrow","in-hse-eyebrow","text"],
+  ["hse-heading","in-hse-heading","text"],
+  ["hse-p-eyebrow","in-hse-p-eyebrow","text"],
+  ["hse-p-heading","in-hse-p-heading","text"],
+  ["hse1-t","in-hse1-t","text"],["hse1-d","in-hse1-d","text"],
+  ["hse2-t","in-hse2-t","text"],["hse2-d","in-hse2-d","text"],
+  ["hse3-t","in-hse3-t","text"],["hse3-d","in-hse3-d","text"],
+  ["hse4-t","in-hse4-t","text"],["hse4-d","in-hse4-d","text"],
+  ["qc-p-eyebrow","in-qc-p-eyebrow","text"],
+  ["qc-p-heading","in-qc-p-heading","text"],
+  ["qc1-t","in-qc1-t","text"],["qc1-d","in-qc1-d","text"],
+  ["qc2-t","in-qc2-t","text"],["qc2-d","in-qc2-d","text"],
+  ["qc3-t","in-qc3-t","text"],["qc3-d","in-qc3-d","text"],
+  ["qc4-t","in-qc4-t","text"],["qc4-d","in-qc4-d","text"],
+  ["proof-eyebrow","in-proof-eyebrow","text"],
+  ["proof-heading","in-proof-heading","text"],
+  ["client1-name","in-client1-name","text"],
+  ["client2-name","in-client2-name","text"],
+  ["portfolio-eyebrow","in-portfolio-eyebrow","text"],
+  ["portfolio-heading","in-portfolio-heading","text"],
+  ["news-eyebrow","in-news-eyebrow","text"],
+  ["news-heading","in-news-heading","text"],
+  ["contact-eyebrow","in-contact-eyebrow","text"],
+  ["contact-heading","in-contact-heading","text"],
+  ["contact-desc","in-contact-desc","text"],
 ];
 const contactFields = [
   ["c-address","in-c-address"],["c-taxid","in-c-taxid"],
@@ -745,6 +921,8 @@ async function loadSite(){
   }catch(e){ console.log("no images yet", e); }
 
   populateAdminForm();
+  await renderPortfolioPublic();
+  await renderNewsPublic();
 }
 
 function getCurrentContentObj(){
@@ -877,6 +1055,8 @@ function tryLogin(){
     adminPanel.classList.add('open');
     updateDbStatusBanner();
     loadLeads();
+    renderPortfolioAdmin();
+    renderNewsAdmin();
   }else{
     passError.style.display='block';
   }
@@ -950,6 +1130,230 @@ async function loadLeads(){
   }
 }
 
+async function getPortfolioItems(){
+  try{
+    const r = await storageGet(PORTFOLIO_KEY, true);
+    return (r && r.value) ? JSON.parse(r.value) : [];
+  }catch(e){ return []; }
+}
+
+async function savePortfolioItems(items){
+  try{
+    await storageSet(PORTFOLIO_KEY, JSON.stringify(items), true);
+    return true;
+  }catch(e){
+    console.error("save portfolio failed", e);
+    alert("บันทึกผลงานไม่สำเร็จ กรุณาลองใหม่ (ไฟล์อาจใหญ่เกินไป แนะนำให้ใช้ภาพขนาดไม่เกิน 1-2 MB)");
+    return false;
+  }
+}
+
+async function renderPortfolioPublic(){
+  const grid = document.getElementById('portfolio-grid');
+  const empty = document.getElementById('portfolio-empty');
+  if(!grid) return;
+  const items = await getPortfolioItems();
+  if(items.length === 0){
+    grid.innerHTML = '';
+    if(empty) empty.style.display = 'block';
+    return;
+  }
+  if(empty) empty.style.display = 'none';
+  grid.innerHTML = items.map(it => {
+    const title = it.title || it.caption || '';
+    const desc = it.description || '';
+    const hasText = title || desc;
+    return `
+    <div class="portfolio-item">
+      <img src="${it.url}" alt="${(title||'ผลงานของเรา').replace(/"/g,'')}">
+      ${hasText ? `<div class="portfolio-caption">
+        ${title ? `<div class="pf-title">${title}</div>` : ''}
+        ${desc ? `<div class="pf-desc">${desc}</div>` : ''}
+      </div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+async function renderPortfolioAdmin(){
+  const listEl = document.getElementById('pf-list');
+  if(!listEl) return;
+  const items = await getPortfolioItems();
+  if(items.length === 0){
+    listEl.innerHTML = '<p class="empty-note">ยังไม่มีผลงานในระบบ</p>';
+    return;
+  }
+  listEl.innerHTML = items.map(it => `
+    <div class="pf-item">
+      <img src="${it.url}">
+      <div class="pf-cap"><b>${it.title || it.caption || '(ไม่มีชื่อ)'}</b>${it.description ? '<br>'+it.description : ''}</div>
+      <button class="pf-del" data-id="${it.id}">ลบ</button>
+    </div>
+  `).join('');
+  listEl.querySelectorAll('.pf-del').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const id = btn.dataset.id;
+      let items = await getPortfolioItems();
+      items = items.filter(it => it.id !== id);
+      const ok = await savePortfolioItems(items);
+      if(ok){
+        await renderPortfolioAdmin();
+        await renderPortfolioPublic();
+      }
+    });
+  });
+}
+
+let pendingPfDataUrl = null;
+const pfUploadBox = document.getElementById('up-pf-new');
+const pfFileInput = document.getElementById('file-pf-new');
+if(pfUploadBox && pfFileInput){
+  pfUploadBox.addEventListener('click', ()=>pfFileInput.click());
+  pfFileInput.addEventListener('change', async ()=>{
+    const file = pfFileInput.files[0];
+    if(!file) return;
+    pendingPfDataUrl = await fileToDataUrl(file);
+    pfUploadBox.innerHTML = `<img src="${pendingPfDataUrl}"><span>เลือกภาพนี้แล้ว — กด "เพิ่มผลงานนี้" ด้านล่าง</span>`;
+  });
+}
+
+const pfAddBtn = document.getElementById('pf-add-btn');
+if(pfAddBtn){
+  pfAddBtn.addEventListener('click', async ()=>{
+    if(!pendingPfDataUrl){
+      alert("กรุณาเลือกรูปภาพก่อน");
+      return;
+    }
+    const title = document.getElementById('in-pf-title').value.trim();
+    const description = document.getElementById('in-pf-desc').value.trim();
+    const items = await getPortfolioItems();
+    items.unshift({ id: 'pf'+Date.now(), url: pendingPfDataUrl, title, description });
+    const ok = await savePortfolioItems(items);
+    if(ok){
+      pendingPfDataUrl = null;
+      document.getElementById('in-pf-title').value = '';
+      document.getElementById('in-pf-desc').value = '';
+      pfUploadBox.innerHTML = '<span>คลิกเพื่อเลือกรูปผลงาน</span>';
+      pfFileInput.value = '';
+      await renderPortfolioAdmin();
+      await renderPortfolioPublic();
+      const msg = document.getElementById('save-msg');
+      msg.style.display='inline'; msg.textContent='เพิ่มผลงานสำเร็จ ✓'; setTimeout(()=>{msg.style.display='none'; msg.textContent='บันทึกแล้ว ✓';}, 2200);
+    }
+  });
+}
+
+/* ===== News / PR ===== */
+async function getNewsItems(){
+  try{
+    const r = await storageGet(NEWS_KEY, true);
+    return (r && r.value) ? JSON.parse(r.value) : [];
+  }catch(e){ return []; }
+}
+
+async function saveNewsItems(items){
+  try{
+    await storageSet(NEWS_KEY, JSON.stringify(items), true);
+    return true;
+  }catch(e){
+    console.error("save news failed", e);
+    alert("บันทึกข่าวไม่สำเร็จ กรุณาลองใหม่ (ไฟล์อาจใหญ่เกินไป แนะนำให้ใช้ภาพขนาดไม่เกิน 1-2 MB)");
+    return false;
+  }
+}
+
+async function renderNewsPublic(){
+  const listEl = document.getElementById('news-list');
+  const empty = document.getElementById('news-empty');
+  if(!listEl) return;
+  const items = await getNewsItems();
+  if(items.length === 0){
+    listEl.innerHTML = '';
+    if(empty) empty.style.display = 'block';
+    return;
+  }
+  if(empty) empty.style.display = 'none';
+  listEl.innerHTML = items.map(it => `
+    <div class="news-card">
+      ${it.image ? `<img src="${it.image}">` : ''}
+      <div class="news-card-body">
+        ${it.date ? `<span class="news-date">${it.date}</span>` : ''}
+        <h3>${it.title || ''}</h3>
+        <p>${it.body || ''}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function renderNewsAdmin(){
+  const listEl = document.getElementById('nw-list');
+  if(!listEl) return;
+  const items = await getNewsItems();
+  if(items.length === 0){
+    listEl.innerHTML = '<p class="empty-note">ยังไม่มีข่าวในระบบ</p>';
+    return;
+  }
+  listEl.innerHTML = items.map(it => `
+    <div class="nw-item">
+      ${it.image ? `<img src="${it.image}">` : ''}
+      <div class="nw-title">${it.title || '(ไม่มีหัวข้อ)'}</div>
+      <div class="nw-body">${it.body || ''}</div>
+      <button class="nw-del" data-id="${it.id}">ลบ</button>
+    </div>
+  `).join('');
+  listEl.querySelectorAll('.nw-del').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const id = btn.dataset.id;
+      let items = await getNewsItems();
+      items = items.filter(it => it.id !== id);
+      const ok = await saveNewsItems(items);
+      if(ok){
+        await renderNewsAdmin();
+        await renderNewsPublic();
+      }
+    });
+  });
+}
+
+let pendingNwDataUrl = null;
+const nwUploadBox = document.getElementById('up-nw-new');
+const nwFileInput = document.getElementById('file-nw-new');
+if(nwUploadBox && nwFileInput){
+  nwUploadBox.addEventListener('click', ()=>nwFileInput.click());
+  nwFileInput.addEventListener('change', async ()=>{
+    const file = nwFileInput.files[0];
+    if(!file) return;
+    pendingNwDataUrl = await fileToDataUrl(file);
+    nwUploadBox.innerHTML = `<img src="${pendingNwDataUrl}"><span>เลือกภาพนี้แล้ว</span>`;
+  });
+}
+
+const nwAddBtn = document.getElementById('nw-add-btn');
+if(nwAddBtn){
+  nwAddBtn.addEventListener('click', async ()=>{
+    const title = document.getElementById('in-nw-title').value.trim();
+    const body = document.getElementById('in-nw-body').value.trim();
+    if(!title && !body){
+      alert("กรุณากรอกหัวข้อหรือเนื้อหาข่าวก่อน");
+      return;
+    }
+    const items = await getNewsItems();
+    const dateStr = new Date().toLocaleDateString('th-TH', { year:'numeric', month:'long', day:'numeric' });
+    items.unshift({ id: 'nw'+Date.now(), title, body, image: pendingNwDataUrl, date: dateStr });
+    const ok = await saveNewsItems(items);
+    if(ok){
+      pendingNwDataUrl = null;
+      document.getElementById('in-nw-title').value = '';
+      document.getElementById('in-nw-body').value = '';
+      nwUploadBox.innerHTML = '<span>คลิกเพื่อเลือกรูปประกอบข่าว (ไม่บังคับ)</span>';
+      nwFileInput.value = '';
+      await renderNewsAdmin();
+      await renderNewsPublic();
+      const msg = document.getElementById('save-msg');
+      msg.style.display='inline'; msg.textContent='เพิ่มข่าวสำเร็จ ✓'; setTimeout(()=>{msg.style.display='none'; msg.textContent='บันทึกแล้ว ✓';}, 2200);
+    }
+  });
+}
+
 document.getElementById('export-backup').addEventListener('click', async ()=>{
   applyAdminFormToSite();
   const content = getCurrentContentObj();
@@ -958,7 +1362,9 @@ document.getElementById('export-backup').addEventListener('click', async ()=>{
     const r = await storageGet(IMAGES_KEY, true);
     if(r && r.value) images = JSON.parse(r.value);
   }catch(e){}
-  const backup = { content, images, exportedAt: new Date().toISOString() };
+  const portfolio = await getPortfolioItems();
+  const news = await getNewsItems();
+  const backup = { content, images, portfolio, news, exportedAt: new Date().toISOString() };
   const blob = new Blob([JSON.stringify(backup, null, 2)], {type:'application/json'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -978,6 +1384,12 @@ document.getElementById('import-backup').addEventListener('change', async functi
     }
     if(backup.images){
       await storageSet(IMAGES_KEY, JSON.stringify(backup.images), true);
+    }
+    if(backup.portfolio){
+      await storageSet(PORTFOLIO_KEY, JSON.stringify(backup.portfolio), true);
+    }
+    if(backup.news){
+      await storageSet(NEWS_KEY, JSON.stringify(backup.news), true);
     }
     alert('นำเข้าข้อมูลสำรองสำเร็จ กำลังโหลดหน้าเว็บใหม่');
     location.reload();
